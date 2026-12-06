@@ -1,6 +1,4 @@
-# Braindance Editor V19 — native Python desktop
-
-V19 simplifies menu and HUD labels, with a consolidated installation: one `requirements.txt`, no shell or batch launchers. No HTTP server. Webcam, video, Kinect, stereo, model hot swapping, Gather particles, SLAM and Cyberpunk-style object detection are retained.
+# Braindance Editor — native Python desktop
 
 ## Installation
 

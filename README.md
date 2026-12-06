@@ -1,6 +1,57 @@
-# Braindance Editor — native Python desktop
+# Braindance Editor
+
+**Explore the real world in 3D.**
+
+Inspired by the Braindance Editor in *Cyberpunk 2077*, it has been implemented to bring the game's scanning interface into a practical computer-vision tool for exploring real environments.
+
+The goal is not simply to recreate a video-game interface, but to make that experience useful: inspect a scene from different viewpoints, visualize estimated or measured depth, identify objects, reconstruct spaces and replay recent observations. Use a webcam, a local video, an Xbox 360 Kinect v1 or calibrated stereo cameras to turn visual input into an interactive RGB point cloud.
+
+All reconstruction and inference run locally on your computer. No HTTP server, browser or cloud inference API is required. Internet access is needed for initial dependency and model downloads.
+
+## Screenshots
+
+Actual application screenshots using Depth Anything V2 Large, with object detection enabled and 518,400 rendered points.
+
+### Visual layer
+
+![Visual point cloud of a keyboard and mouse with Cyberpunk-style object detection markers](assets/visual-layer.webp)
+
+Explore the reconstructed scene in its original RGB colors. Object names and detection confidence are displayed directly on the 3D point cloud.
+
+### Depth layer
+
+![Inferno depth-colored point cloud of the same scene with object detection markers](assets/depth-layer.webp)
+
+Inspect relative depth using the Inferno palette. The color legend distinguishes nearer and farther surfaces. Other palettes are selectable from the settings menu.
+
+## Features
+
+- **Real-time 3D reconstruction:** RGB-colored point clouds from webcams, videos, Kinect v1 or calibrated stereo cameras.
+- **Flexible AI inference:** 12 selectable depth models, including lightweight ONNX models and high-quality metric-depth options; hot-swap models without modifying code. Inference performed on CPU or GPU.
+- **Spatial exploration:** WASD and mouse navigation, live capture, pause and frame-by-frame replay.
+- **Object detection:** a separate vision model identifies objects and projects approximate detection anchors onto the reconstructed scene.
+- **SLAM and mapping:** incremental camera tracking, persistent voxel maps, optional TSDF fusion and point-cloud export. Performs best using real depth measurments from Kinect V1.
+- **Custom visualization:** circular or square particles, adjustable size and density, depth colormaps and a simulated thermal layer.
+- **Local acceleration:** CPU inference, CUDA/ROCm where supported, and independent OpenGL rendering with CPU fallback.
+
+## Disclaimer
+
+This is an independent project inspired by *Cyberpunk 2077*, not an official CD PROJEKT RED product or affiliated project.
 
 ## Installation
+
+### Debian package (Ubuntu/Debian AMD64)
+
+Install the `.deb` file, then open Braindance Editor from the application menu or run it in the terminal:
+
+```bash
+sudo apt install ./braindance-editor.deb
+braindance-editor
+```
+
+The first launch sets up an isolated Python environment. See the package's `INSTALL.md` for GPU profiles and data locations. The source installation below is an alternative, not an extra step required by the Debian installer.
+
+### Source installation
 
 Use Python 3.10–3.12 (3.12 recommended), preferably in a fresh virtual environment. Open a terminal in this folder.
 
@@ -114,11 +165,11 @@ python main.py --source stereo --camera 0 --right-camera 1 --stereo-calibration 
 
 ## Controls and mapping
 
-ESC opens/closes the animated settings menu (80% of previous width and height). Input supports Webcam, Video (Browse or drag/drop), Kinect, stereo and demo. Depth model and vision settings can hot-swap; live particle and palette settings need no restart. Camera, renderer and mapping configuration changes still restart the pipeline. The footer button reads Done, Hot Swap or Apply, with a separate notice describing any restart. Renderer Automatic tries OpenGL before CPU fallback; OpenGL requires hardware rendering. Inference device GPU selects the existing CUDA/ROCm backend. A successful depth model/input-size/checkpoint swap with SLAM enabled clears the incompatible map, replay history and viewpoint; export first. Failed swaps attempt to restore the previous backend.
+ESC opens/closes the compact, animated settings menu. Input supports Webcam, Video (Browse or drag/drop), Kinect, stereo and demo. Depth model and vision settings can hot-swap; live particle and palette settings need no restart. Camera, renderer and mapping configuration changes still restart the pipeline. The footer button reads Return to Editor, Hot Swap or Apply, with a separate notice describing any restart. Renderer Automatic tries OpenGL before CPU fallback; OpenGL requires hardware rendering. Inference device CUDA/ROCm selects the existing CUDA/ROCm backend. A successful depth model/input-size/checkpoint swap with SLAM enabled clears the incompatible map, replay history and viewpoint; export first. Failed swaps attempt to restore the previous backend.
 
 - F: pause/resume published RGB-D and detection updates without resetting viewpoint.
 - WASD/mouse: navigate (click viewport to capture mouse); V/C vertical motion; Shift faster movement; R reset viewpoint.
-- T: cycle RGB/depth/thermal. G: switch Gather shape; H: scatter/gather; U: drift; B: background; brackets: density; +/-: size.
+- T: cycle Visual/Depth/Thermal. G: switch Gather shape; H: scatter/gather; U: drift; B: background; brackets: density; +/-: size.
 - Left/Right: browse replay frames (automatically pauses live); Q: toggle mouse capture; Space: pause or replay; P: export current point cloud to `exports/`.
 - J: jump to tracked sensor pose; M or ESC → Mapping → Reset SLAM: clear map and replay, reset viewpoint (also works paused; F resumes); F11: fullscreen (driver dependent).
 
@@ -139,4 +190,4 @@ python -m unittest discover -s tests -v
 
 PyTorch uses the `cuda` API for ROCm too. Check `torch.version.hip`, `torch.cuda.is_available()` and the compute probe; OpenGL acceleration is independent. For AMD Linux verify `rocminfo`, `lspci`, and access to `/dev/kfd` and `/dev/dri/renderD*`. If model inference fails on GPU, try `--device cpu` or `--model fastdepth`. If the webcam is black try `--camera 1`; raw RGB preview appears before inference. Use `--verbose` for every stage or `--status-interval 1` for periodic statistics. Logs are saved to `braindance.log` (overwritten each launch).
 
-V18 adds playback controls, 30-frame buffers, smaller settings, SLAM reset and cloud-only object labels. Buffers are in RAM, not video files: 30 frames last about 1 second at 30 depth FPS, 3 seconds at 10 FPS, or 7.5 seconds at 4 SLAM map FPS. Increase buffer size or reduce update rate for longer replay. Dense clouds can consume hundreds of MB of RAM. Real model downloads, physical sensors, GPU acceleration and a clean installation must be verified on the target system.
+The default replay buffer stores 30 frames, with detections when available. Buffers are in RAM, not video files: 30 frames last about 1 second at 30 depth FPS, 3 seconds at 10 FPS, or 7.5 seconds at 4 SLAM map FPS. Increase buffer size or reduce update rate for longer replay. Dense clouds can consume hundreds of MB of RAM. Real model downloads, physical sensors, GPU acceleration and a clean installation must be verified on the target system.

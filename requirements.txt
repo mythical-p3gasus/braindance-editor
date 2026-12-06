@@ -1,0 +1,25 @@
+# Braindance V17 — complete Python runtime (Python 3.10–3.12 recommended).
+# For ROCm/CUDA, install the matching torch/torchvision wheels FIRST using
+# the command in README.md, then install this file without --upgrade.
+# pip cannot automatically choose a GPU-specific wheel index.
+
+# Capture, projection, desktop rendering
+numpy>=1.26,<3
+opencv-python>=4.9,<5
+pygame>=2.5,<3
+moderngl>=5.10,<6
+Pillow>=10
+
+# PyTorch depth models, MiDaS and SSDLite object detection
+# torchvision declares the corresponding torch version in its metadata.
+torch>=2.7,<3
+torchvision>=0.22,<1
+transformers>=4.48,<5
+timm==0.6.12
+
+# ONNX inference and FastDepth INT8 calibration
+onnxruntime>=1.20,<2
+onnx>=1.16,<2
+
+# TSDF volumetric reconstruction
+open3d>=0.19,<0.21

@@ -43,7 +43,7 @@ This is an independent project inspired by *Cyberpunk 2077*, not an official CD 
 ### Debian package (Ubuntu/Debian AMD64)
 
 Install the `.deb` file.
-[![Download for Linux](https://img.shields.io/badge/Download-Linux%20.deb-FF4057?style=for-the-badge&logo=linux)](https://github.com/mythical-p3gasus/braindance-editor/releases/latest/download/braindance-editor.deb)
+[![Download for Linux](https://img.shields.io/badge/Download-Linux%20.deb-FF4057?style=for-the-badge&logo=linux)](https://github.com/mythical-p3gasus/braindance-editor/releases)
 Then open Braindance Editor from the application menu or run it in the terminal:
 
 ```bash
